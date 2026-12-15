@@ -44,27 +44,34 @@
     focusGrid.appendChild(card);
   });
 
-  // Open Source PRs
+  // Open Source PRs (automatically hidden when empty)
+  var prSection = document.getElementById("open-source");
+  var navPrLink = document.getElementById("nav-open-source");
   var prList = document.getElementById("pr-list");
-  data.openSource.forEach(function (item) {
-    var a = el("a", "pr-card");
-    a.href = item.href;
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
+  if (!data.openSource || data.openSource.length === 0) {
+    if (prSection) prSection.style.display = "none";
+    if (navPrLink) navPrLink.style.display = "none";
+  } else {
+    data.openSource.forEach(function (item) {
+      var a = el("a", "pr-card");
+      a.href = item.href;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
 
-    var left = el("div", "");
-    var meta = el("div", "pr-meta");
-    meta.appendChild(el("span", "pr-repo", item.repo));
-    meta.appendChild(el("span", "pr-num", item.pr));
-    meta.appendChild(el("span", "pr-area", "· " + item.area));
-    left.appendChild(meta);
-    left.appendChild(el("h3", "pr-title", item.title));
-    left.appendChild(el("p", "pr-summary", item.summary));
+      var left = el("div", "");
+      var meta = el("div", "pr-meta");
+      meta.appendChild(el("span", "pr-repo", item.repo));
+      meta.appendChild(el("span", "pr-num", item.pr));
+      meta.appendChild(el("span", "pr-area", "· " + item.area));
+      left.appendChild(meta);
+      left.appendChild(el("h3", "pr-title", item.title));
+      left.appendChild(el("p", "pr-summary", item.summary));
 
-    a.appendChild(left);
-    a.appendChild(el("span", "status-pill", item.status));
-    prList.appendChild(a);
-  });
+      a.appendChild(left);
+      a.appendChild(el("span", "status-pill", item.status));
+      prList.appendChild(a);
+    });
+  }
 
   // Selected Work
   var workGrid = document.getElementById("work-grid");
